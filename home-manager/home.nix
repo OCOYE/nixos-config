@@ -9,7 +9,7 @@
     ./config-imports-hm/ssh.nix
     ./config-imports-hm/mpd-mpris.nix
     ./config-imports-hm/yazi.nix
-    ./config-imports-hm/firefox.nix    
+    ./config-imports-hm/firefox/firefox.nix    
   ];
 
 # ====================
