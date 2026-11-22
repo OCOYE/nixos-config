@@ -5,6 +5,8 @@
   imports = [
     ./ExtensionsManager.nix
     ./SearchEngines.nix
+    ./AIControls.nix
+    ./FirefoxHome.nix
   ];
 
   programs.firefox = {
@@ -13,6 +15,18 @@
     
     policies = {
       DisableTelemetry = true;
+      DisableFirefoxAccounts = true;
+      DisableAccounts = true;
+      DisableFormHistory = true;
+      HardwareAcceleration = true;
+      HttpsOnlyMode = "disallowed";
+      SkipTermsOfUse = true;
+      ClearOnShutdown = false;
+      AutofillAddressEnabled = false;
+      AutofillCreditCardEnabled = false;
+      PromptForDownloadLocation = true;
+      SearchSuggestEnabled = false;
+      PasswordManagerEnabled = false;
     };
   };
 }
