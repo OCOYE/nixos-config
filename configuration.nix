@@ -9,6 +9,7 @@
       ./config-imports/sound.nix # To sound works (pipewire)
       ./config-imports/fonts.nix # Fonts to my system
       ./config-imports/greetd_and_tuigreet.nix # Login system TUI (greetd + tuigreet)
+      ./config-imports/virt-manager.nix
     ];
 
   # ====================
