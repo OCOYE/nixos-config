@@ -37,6 +37,7 @@
     mpc    
     swaynotificationcenter
     wl-clipboard
+    ffmpeg
   ];
 
 # =====================
