@@ -9,7 +9,8 @@
       ./config-imports/sound.nix # To sound works (pipewire)
       ./config-imports/fonts.nix # Fonts to my system
       ./config-imports/greetd_and_tuigreet.nix # Login system TUI (greetd + tuigreet)
-      ./config-imports/virt-manager.nix
+      ./config-imports/virt-manager.nix # virtual machine
+      ./config-imports/hardware-graphics.nix # hardware graphics
     ];
 
   # ====================
@@ -43,9 +44,10 @@
   #       Packages
   # ====================
   # Services
-
+  nixpkgs.config.allowUnfree = true;
   programs.niri.enable = true; # WM
   programs.gamemode.enable = true; # Gamemode
+  programs.steam.enable = true;
 
   # Environment Packages
    environment.systemPackages = with pkgs; [
@@ -56,6 +58,7 @@
      oo7-portal # For keyring permission acess
      gnome-control-center # For xdg gnome and gtk applications works
      tuigreet # For greetd
+     xwayland-satellite # enables xwayland satellite
    ];
 
   system.stateVersion = "26.05";
