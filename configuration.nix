@@ -15,11 +15,7 @@
   # ====================
   #      BootLoader
   # ====================
-  #boot.loader.grub.enable = true;
-  #boot.loader.grub.efiSupport = true;
-  #boot.loader.grub.efiInstallAsRemovable = true; # My laptop have problems without this :3
-  #boot.loader.grub.device = "nodev";
-  #boot.kernelPackages = pkgs.linuxPackages_latest; # Lastest kernel bro!!!!
+  boot.kernelPackages = pkgs.linuxPackages_latest; # Lastest kernel bro!!!!
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.editor = false;
   boot.loader.systemd-boot.configurationLimit = 10;
