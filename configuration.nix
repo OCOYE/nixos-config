@@ -39,6 +39,9 @@
        tree
      ];
    };
+  # Swap
+  zramSwap.enable = true;
+  boot.kernelParams = [ "systemd.swap=0" ];
 
   # ====================
   #       Packages
