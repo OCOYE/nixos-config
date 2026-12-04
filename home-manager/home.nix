@@ -9,7 +9,8 @@
     ./config-imports-hm/ssh.nix
     ./config-imports-hm/mpd-mpris.nix
     ./config-imports-hm/yazi.nix
-    ./config-imports-hm/firefox/firefox.nix    
+    ./config-imports-hm/firefox/firefox.nix
+    ./config-imports-hm/kitty.nix    
   ];
 
 # ====================
@@ -24,7 +25,6 @@
   home.packages = with pkgs; [
     libnotify
     neovim
-    kitty
     fuzzel
     pavucontrol
     wget

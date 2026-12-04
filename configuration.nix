@@ -16,7 +16,7 @@
   # ====================
   #      BootLoader
   # ====================
-  boot.kernelPackages = pkgs.linuxPackages_latest; # Lastest kernel bro!!!!
+  boot.kernelPackages = pkgs.linuxPackages_latest; # Latest kernel bro!!!!
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.editor = false;
   boot.loader.systemd-boot.configurationLimit = 10;
@@ -47,10 +47,10 @@
   #       Packages
   # ====================
   # Services
-  nixpkgs.config.allowUnfree = true;
-  programs.niri.enable = true; # WM
+  nixpkgs.config.allowUnfree = true; # Closed-source packages
+  programs.niri.enable = true; # WM 
   programs.gamemode.enable = true; # Gamemode
-  programs.steam.enable = true;
+  programs.steam.enable = true; # Steam (Valve)
 
   # Environment Packages
    environment.systemPackages = with pkgs; [
