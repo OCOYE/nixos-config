@@ -50,7 +50,13 @@
   nixpkgs.config.allowUnfree = true; # Closed-source packages
   programs.niri.enable = true; # WM 
   programs.gamemode.enable = true; # Gamemode
-  programs.steam.enable = true; # Steam (Valve)
+  programs.steam = { # Steam (Valve)
+    enable = true;
+  extraCompatPackages = with pkgs; [
+    proton-ge-bin
+  ];
+    
+  };
 
   # Environment Packages
    environment.systemPackages = with pkgs; [
