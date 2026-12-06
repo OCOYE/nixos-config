@@ -1,4 +1,4 @@
-{ config, lib, pkgs, inputs, myuser, myhostname, ... }:
+{ config, lib, pkgs, inputs, pkgs-unstable, myuser, myhostname, ... }:
 
 {
   imports =
@@ -48,8 +48,14 @@
   # ====================
   # Services
   nixpkgs.config.allowUnfree = true; # Closed-source packages
-  programs.niri.enable = true; # WM 
+
+  programs.niri = { # Niri (WM)
+    enable = true;
+    package = pkgs-unstable.niri;
+  };
+
   programs.gamemode.enable = true; # Gamemode
+
   programs.steam = { # Steam (Valve)
     enable = true;
   extraCompatPackages = with pkgs; [
