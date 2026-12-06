@@ -6,12 +6,12 @@
   # ====================
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05"; # nixos stable (principal)
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11"; # nixos stable (principal)
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable"; # nixos unstable
     nix-flatpak.url = "github:gmodena/nix-flatpak"; # nix-flatpak
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05"; # home-manager nixos stable (principal)
+      url = "github:nix-community/home-manager/release-26.11"; # home-manager nixos stable (principal)
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
