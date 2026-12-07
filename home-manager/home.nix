@@ -39,6 +39,9 @@
     wl-clipboard
     ffmpeg
     neovim
+    grim
+    slurp
+    sway-contrib.grimshot
   ];
 
 # =====================

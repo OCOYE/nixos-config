@@ -225,6 +225,7 @@ bindsym $mod+r mode "resize"
     # Opens swaync panel
     bindsym $mod+Shift+n exec swaync-client -t -sw
     # Special key to take a screenshot with grim
-    bindsym Print exec grim
+    bindsym Print exec sh -c 'grimshot savecopy screen $HOME/Pictures/Screenshots/$(date +%Y_%m_%d_HMS_%H_%M_%S).jpg'
+    bindsym Shift+Print exec sh -c 'grimshot savecopy area $HOME/Pictures/Screenshots/$(date +%Y_%m_%d_HMS_%H_%M_%S).jpg'
 
 include /etc/sway/config.d/*
