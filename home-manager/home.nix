@@ -38,6 +38,7 @@
     swaynotificationcenter
     wl-clipboard
     ffmpeg
+    neovim
   ];
 
 # =====================
