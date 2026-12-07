@@ -9,7 +9,7 @@
     enable = true;
     settings = {
       default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd niri-session"; # Starts Niri after login
+        command = "tuigreet --cmd sway"; # Starts Niri after login
         user = "greeter";
       };
     };

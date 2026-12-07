@@ -49,9 +49,8 @@
   # Services
   nixpkgs.config.allowUnfree = true; # Closed-source packages
 
-  programs.niri = { # Niri (WM)
+  programs.sway = {
     enable = true;
-    package = pkgs-unstable.niri;
   };
 
   programs.gamemode.enable = true; # Gamemode
@@ -73,7 +72,7 @@
      oo7-portal # For keyring permission acess
      gnome-control-center # For xdg gnome and gtk applications works
      tuigreet # For greetd
-     xwayland-satellite # enables xwayland satellite
+     xwayland # enables xwayland satellite
    ];
 
   system.stateVersion = "26.05";

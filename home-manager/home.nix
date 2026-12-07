@@ -53,7 +53,7 @@
 
   # ~/.config/
   xdg.configFile = {
-    "niri/config.kdl".source = ./dotfiles/niri/config.kdl; # Niri dotfiles
+    "sway/config".source = ./dotfiles/sway/config; # Sway dotfiles
     "fuzzel/fuzzel.ini".source = ./dotfiles/fuzzel/fuzzel.ini; # Fuzzel dotfiles
     "waybar/config.jsonc".source = ./dotfiles/waybar/config.jsonc; # Waybar dotfiles (config.jsonc)
     "waybar/style.css".source = ./dotfiles/waybar/style.css; # Waybar dotfiles (style.css)
