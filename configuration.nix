@@ -1,4 +1,4 @@
-{ config, lib, pkgs, inputs, pkgs-unstable, myuser, myhostname, ... }:
+{ config, lib, pkgs, inputs, pkgs-unstable, myuser, myhostname, stylix, ... }:
 
 {
   imports =
@@ -49,8 +49,12 @@
   # Services
   nixpkgs.config.allowUnfree = true; # Closed-source packages
 
-  programs.sway = {
+  programs.sway.enable = true;
+
+  stylix = {
     enable = true;
+    image = ./Wallpapers/a_street_with_a_building_and_a_moon_in_the_sky.png;
+    polarity = "dark";
   };
 
   programs.gamemode.enable = true; # Gamemode
