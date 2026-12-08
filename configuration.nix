@@ -53,7 +53,7 @@
 
   stylix = {
     enable = true;
-    image = ./Wallpapers/a_street_with_a_building_and_a_moon_in_the_sky.png;
+    image = ./Wallpapers/nixos-logo-wallpaper.png;
     polarity = "dark";
   };
 
