@@ -1,70 +1,112 @@
 {
-  description = "A simple NixOS flake";
+  description = "Multi-host NixOS configuration for ocoyeNotebook and ocoyePC";
 
-  # ====================
-  #       Inputs
-  # ====================
-
+  # ============================================================================
+  # Inputs
+  # ============================================================================
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11"; # nixos stable (principal)
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable"; # nixos unstable
-    nix-flatpak.url = "github:gmodena/nix-flatpak"; # nix-flatpak
-    stylix.url = "github:nix-community/stylix/release-26.11"; # stylix
-    sops-nix.url = "github:Mic92/sops-nix";
-    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+    # Core NixOS package repositories
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    # Declarative Flatpak management
+    nix-flatpak.url = "github:gmodena/nix-flatpak";
+
+    # System-wide theming
+    stylix.url = "github:nix-community/stylix/release-26.11";
+
+    # Encrypted secrets management (sops-nix)
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # User environment management (Home Manager)
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.11"; # home-manager nixos stable (principal)
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  # ====================
-  #       Outputs
-  # ====================
-
-  outputs = { self, nixpkgs, home-manager, nix-flatpak, nixpkgs-unstable, stylix, sops-nix, ... }@inputs:
+  # ============================================================================
+  # Outputs
+  # ============================================================================
+  outputs = {
+    self,
+    nixpkgs,
+    nixpkgs-unstable,
+    home-manager,
+    nix-flatpak,
+    stylix,
+    sops-nix,
+    ...
+  }@inputs:
     let
-      # SYSTEM
+      # Shared system architecture and primary user
       system = "x86_64-linux";
       myuser = "ocoye";
 
-      # PKGS-UNSTABLE
+      # Instantiate unstable packages with unfree software enabled
       pkgs-unstable = import nixpkgs-unstable {
         inherit system;
-        config.allowUnfree = true; # Accept NonFree softwares in pkgs-unstable
+        config.allowUnfree = true;
       };
 
-      # Função que monta cada host com toda a sua base comum
-      mkHost = hostname: hostPath: nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = {
-          inherit inputs myuser pkgs-unstable;
-          myhostname = hostname;
+      # Helper function to build a complete NixOS host configuration
+      mkHost = { hostname, hostModule, homeModule }:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+
+          # Arguments passed down to all NixOS modules
+          specialArgs = {
+            inherit inputs myuser pkgs-unstable;
+            myhostname = hostname;
+          };
+
+          modules = [
+            # 1. External NixOS modules
+            stylix.nixosModules.stylix
+            nix-flatpak.nixosModules.nix-flatpak
+            sops-nix.nixosModules.sops
+
+            # 2. Shared base configuration and host-specific overrides
+            ./common/configuration.nix
+            hostModule
+
+            # 3. Home Manager integration (shared base + host-specific user config)
+            home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = { inherit inputs pkgs-unstable; };
+                users.${myuser} = {
+                  imports = [
+                    ./home-manager/home.nix
+                    homeModule
+                  ];
+                };
+              };
+            }
+          ];
         };
-
-        modules = [
-          stylix.nixosModules.stylix
-          nix-flatpak.nixosModules.nix-flatpak
-          sops-nix.nixosModules.sops
-          ./common/configuration.nix
-          hostPath
-
-          # HOME-MANAGER
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = { inherit inputs pkgs-unstable; };
-            home-manager.users.${myuser} = ./home-manager/home.nix;
-          }
-        ];
-      };
     in
     {
+      # ========================================================================
+      # Host Definitions
+      # ========================================================================
       nixosConfigurations = {
-        ocoyeNotebook = mkHost "ocoyeNotebook" ./hosts/ocoyeNotebook;
-        ocoyePC = mkHost "ocoyePC" ./hosts/ocoyePC;
+        ocoyeNotebook = mkHost {
+          hostname = "ocoyeNotebook";
+          hostModule = ./hosts/ocoyeNotebook;
+          homeModule = ./hosts/ocoyeNotebook/home.nix;
+        };
+
+        ocoyePC = mkHost {
+          hostname = "ocoyePC";
+          hostModule = ./hosts/ocoyePC;
+          homeModule = ./hosts/ocoyePC/home.nix;
+        };
       };
     };
 }
