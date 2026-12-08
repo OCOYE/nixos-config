@@ -11,7 +11,8 @@
     ./config-imports-hm/yazi.nix
     ./config-imports-hm/firefox/firefox.nix
     ./config-imports-hm/kitty.nix
-    ./config-imports-hm/swaync.nix    
+    ./config-imports-hm/swaync.nix
+    ./config-imports-hm/sway.nix    
   ];
 
 # ====================
@@ -56,7 +57,6 @@
 
   # ~/.config/
   xdg.configFile = {
-    "sway/config".source = ./dotfiles/sway/config; # Sway dotfiles
     "waybar/config.jsonc".source = ./dotfiles/waybar/config.jsonc; # Waybar dotfiles (config.jsonc)
     "waybar/style.css".source = ./dotfiles/waybar/style.css; # Waybar dotfiles (style.css)
     "rmpc/config.ron".source = ./dotfiles/rmpc/config.ron; # rmpc + mpd player
