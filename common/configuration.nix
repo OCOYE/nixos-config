@@ -3,7 +3,6 @@
 {
   imports =
     [ 
-      ./hardware-configuration.nix # HARDWARE
       ./config-imports/flatpak.nix # flatpak-nix and flatpaks
       ./config-imports/printer_EPSONL3150.nix # Configuration to my EpsonL3150 works
       ./config-imports/sound.nix # To sound works (pipewire)
@@ -20,8 +19,6 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.editor = false;
   boot.loader.systemd-boot.configurationLimit = 10;
-
-  networking.hostName = "${myhostname}"; # My hostname
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 

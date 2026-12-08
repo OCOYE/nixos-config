@@ -18,56 +18,53 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  
+
   # ====================
   #       Outputs
   # ====================
 
   outputs = { self, nixpkgs, home-manager, nix-flatpak, nixpkgs-unstable, stylix, sops-nix, ... }@inputs:
+    let
+      # SYSTEM
+      system = "x86_64-linux";
+      myuser = "ocoye";
 
-  # ====================
-  #         Var
-  # ====================
+      # PKGS-UNSTABLE
+      pkgs-unstable = import nixpkgs-unstable {
+        inherit system;
+        config.allowUnfree = true; # Accept NonFree softwares in pkgs-unstable
+      };
 
-  let 
-    # SYSTEM 
-    system = "x86_64-linux";
-    # PKGS-UNSTABLE
-    pkgs-unstable = import nixpkgs-unstable {
-      inherit system;
-      config.allowUnfree = true; # Accept NonFree softwares in pkgs-unstable
+      # Função que monta cada host com toda a sua base comum
+      mkHost = hostname: hostPath: nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = {
+          inherit inputs myuser pkgs-unstable;
+          myhostname = hostname;
+        };
+
+        modules = [
+          stylix.nixosModules.stylix
+          nix-flatpak.nixosModules.nix-flatpak
+          sops-nix.nixosModules.sops
+          ./common/configuration.nix
+          hostPath
+
+          # HOME-MANAGER
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.extraSpecialArgs = { inherit inputs pkgs-unstable; };
+            home-manager.users.${myuser} = ./home-manager/home.nix;
+          }
+        ];
+      };
+    in
+    {
+      nixosConfigurations = {
+        ocoyeNotebook = mkHost "ocoyeNotebook" ./hosts/ocoyeNotebook;
+        ocoyePC = mkHost "ocoyePC" ./hosts/ocoyePC;
+      };
     };
-    # USER
-    myuser = "ocoye";
-    myhostname = "ocoyeNIXOS";
-  in
-
-  {  
-    nixosConfigurations.${myhostname} = nixpkgs.lib.nixosSystem {
-      # specialArgs
-      specialArgs = { inherit inputs myuser myhostname pkgs-unstable; };
-       
-      # ====================
-      #       Modules
-      # ====================
-
-      modules = [
-        stylix.nixosModules.stylix
-        ./configuration.nix # send configs
-        
-        sops-nix.nixosModules.sops
-         
-        nix-flatpak.nixosModules.nix-flatpak
-        # HOME-MANAGER
-        home-manager.nixosModules.home-manager
-
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.extraSpecialArgs = { inherit inputs pkgs-unstable; }; # Add pkgs-unstable to home-manager
-          home-manager.users.${myuser} = ./home-manager/home.nix;
-        }
-      ];
-    };
-  };
 }
