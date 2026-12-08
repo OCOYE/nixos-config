@@ -10,6 +10,8 @@
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable"; # nixos unstable
     nix-flatpak.url = "github:gmodena/nix-flatpak"; # nix-flatpak
     stylix.url = "github:nix-community/stylix/release-26.11"; # stylix
+    sops-nix.url = "github:Mic92/sops-nix";
+    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11"; # home-manager nixos stable (principal)
@@ -21,7 +23,7 @@
   #       Outputs
   # ====================
 
-  outputs = { self, nixpkgs, home-manager, nix-flatpak, nixpkgs-unstable, stylix, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, nix-flatpak, nixpkgs-unstable, stylix, sops-nix, ... }@inputs:
 
   # ====================
   #         Var
@@ -52,6 +54,8 @@
       modules = [
         stylix.nixosModules.stylix
         ./configuration.nix # send configs
+        
+        sops-nix.nixosModules.sops
          
         nix-flatpak.nixosModules.nix-flatpak
         # HOME-MANAGER

@@ -35,10 +35,22 @@
    users.users.${myuser} = {
      isNormalUser = true;
      extraGroups = [ "wheel" ];
+     hashedPasswordFile = config.sops.secrets."users/ocoye_password".path;
      packages = with pkgs; [
        tree
      ];
    };
+
+  # Sops + age
+  sops.defaultSopsFile = ./secrets/secrets.yaml;
+  sops.defaultSopsFormat = "yaml";
+  sops.age.keyFile = "/home/ocoye/.config/sops/age/keys.txt"
+  sops.secrets."wifi/casa_ssid" = {};
+  sops.secrets."wifi/casa_password" = {};
+  sops.secrets."users/ocoye_password" = {
+    neededForUsers = true;
+  };
+
   # Swap
   zramSwap.enable = true;
   boot.kernelParams = [ "systemd.swap=0" ];
