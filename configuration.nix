@@ -26,7 +26,29 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   # Network Manager
-  networking.networkmanager.enable = true;
+  networking.networkmanager = {
+    enable = true;
+    ensureProfiles = {
+      environmentFiles = [ config.sops.templates."wifi.env".path ];
+      profiles."casa" = {
+        connection = {
+          id = "casa";
+          type = "wifi";
+          autoconnect = true;
+        };
+        wifi = {
+          mode = "infrastructure";
+          ssid = "$CASA_SSID";
+        };
+        wifi-security = {
+          key-mgmt = "wpa-psk";
+          psk = "$CASA_PSK";
+        };
+        ipv4.method = "auto";
+        ipv6.method = "auto";
+      };
+    };
+  };
 
   # My TimeZone
   time.timeZone = "America/Recife";
@@ -44,12 +66,17 @@
   # Sops + age
   sops.defaultSopsFile = ./secrets/secrets.yaml;
   sops.defaultSopsFormat = "yaml";
-  sops.age.keyFile = "/home/ocoye/.config/sops/age/keys.txt"
+  sops.age.keyFile = "/home/ocoye/.config/sops/age/keys.txt";
   sops.secrets."wifi/casa_ssid" = {};
   sops.secrets."wifi/casa_password" = {};
   sops.secrets."users/ocoye_password" = {
     neededForUsers = true;
   };
+
+  sops.templates."wifi.env".content = ''
+    CASA_SSID=${config.sops.placeholder."wifi/casa_ssid"}
+    CASA_PSK=${config.sops.placeholder."wifi/casa_password"}
+  '';
 
   # Swap
   zramSwap.enable = true;
