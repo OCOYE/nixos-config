@@ -57,7 +57,6 @@
 
   # ~/.config/
   xdg.configFile = {
-    "waybar/config.jsonc".source = ./dotfiles/waybar/config.jsonc; # Waybar dotfiles (config.jsonc)
     "waybar/style.css".source = ./dotfiles/waybar/style.css; # Waybar dotfiles (style.css)
     "rmpc/config.ron".source = ./dotfiles/rmpc/config.ron; # rmpc + mpd player
     "yazi/keymap.toml".source = ./dotfiles/yazi/keymap.toml; # yazi config (keymap.toml)

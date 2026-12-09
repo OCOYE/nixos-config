@@ -41,19 +41,19 @@
   # Sops + age
   sops.defaultSopsFile = ./secrets/secrets.yaml;
   sops.defaultSopsFormat = "yaml";
-  sops.age.keyFile = "/home/ocoye/.config/sops/age/keys.txt";
+  sops.age.keyFile = "/var/lib/sops-nix/keys.txt";
   sops.secrets."users/ocoye_password" = {
     neededForUsers = true;
   };
 
-  sops.templates."wifi.env".content = ''
-    CASA_SSID=${config.sops.placeholder."wifi/casa_ssid"}
-    CASA_PSK=${config.sops.placeholder."wifi/casa_password"}
-  '';
-
   # Swap
   zramSwap.enable = true;
   boot.kernelParams = [ "systemd.swap=0" ];
+
+  programs.dconf.enable = true;
+  systemd.tmpfiles.rules = [
+    "d /home/ocoye/.config/dconf 0755 ocoye users -"
+  ];
 
   # ====================
   #       Packages
