@@ -24,6 +24,13 @@
     package = pkgs-unstable.yt-dlp;
   };
 
+  programs.mpv = {
+    enable = true;
+    config = {
+      volume = 38;
+    };
+  };
+
   home.packages = with pkgs; [
     libnotify
     neovim
@@ -31,7 +38,6 @@
     wget
     waybar
     swaybg
-    mpv
     imv
     fastfetch
     rmpc
@@ -42,7 +48,9 @@
     grim
     slurp
     sway-contrib.grimshot
+    pkgs-unstable.pipe-viewer
   ];
+  
   
   programs.fuzzel.enable = true;
   
