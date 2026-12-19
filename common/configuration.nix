@@ -10,6 +10,7 @@
       ./config-imports/greetd_and_tuigreet.nix # Login system TUI (greetd + tuigreet)
       ./config-imports/virt-manager.nix # virtual machine
       ./config-imports/hardware-graphics.nix # hardware graphics
+      ./config-imports/docker.nix # docker
     ];
 
   # ====================
@@ -26,12 +27,12 @@
   networking.networkmanager.enable = true;
 
   # My TimeZone
-  time.timeZone = "America/Recife";
+  time.timeZone = "America/Recife"; 
 
   # My user.
    users.users.${myuser} = {
      isNormalUser = true;
-     extraGroups = [ "wheel" ];
+     extraGroups = [ "wheel" "docker" ];
      hashedPasswordFile = config.sops.secrets."users/ocoye_password".path;
      packages = with pkgs; [
        tree
