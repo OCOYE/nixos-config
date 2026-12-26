@@ -25,6 +25,7 @@
 
   # Network Manager
   networking.networkmanager.enable = true;
+  networking.firewall.enable = true;
 
   # My TimeZone
   time.timeZone = "America/Recife"; 
