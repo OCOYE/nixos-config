@@ -67,7 +67,7 @@
 
   stylix = {
     enable = true;
-    image = ./Wallpapers/nixos-logo-wallpaper.png;
+    image = ./Wallpapers/spotted-jellyfish-drifting-against-black-water.jpg;
     polarity = "dark";
   };
 
