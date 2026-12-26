@@ -1,4 +1,4 @@
-{ ... }:
+{ stylix, ... }:
 
 {
   programs.firefox.policies.FirefoxHome = {
@@ -8,8 +8,4 @@
     Stories = false;
     Widgets = false;
   };  
-
-
-
-
 }

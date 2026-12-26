@@ -71,6 +71,8 @@
     polarity = "dark";
   };
 
+  home-manager.backupFileExtension = "backup"; # Home-Manager backup
+
   programs.gamemode.enable = true; # Gamemode
 
   programs.steam = { # Steam (Valve)

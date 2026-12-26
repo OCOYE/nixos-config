@@ -13,6 +13,10 @@
   programs.firefox = {
     enable = true;
     package = pkgs-unstable.firefox;
+
+    profiles.default = {
+      path = "qnitifrq.default";
+    };
     
     policies = {
       DisableTelemetry = true;
@@ -29,5 +33,10 @@
       SearchSuggestEnabled = false;
       PasswordManagerEnabled = false;
     };
+  };
+
+  stylix.targets.firefox = {
+    enable = true;
+    profileNames = [ "default" ];
   };
 }
