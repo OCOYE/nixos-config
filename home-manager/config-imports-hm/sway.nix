@@ -12,6 +12,8 @@ in
       menu = "fuzzel";
       bars = [];
 
+      defaultWorkspace = "workspace number 1";
+
       keybindings = lib.mkOptionDefault {
         "${mod}+Shift+n" = "exec ${pkgs.swaynotificationcenter}/bin/swaync-client -t -sw";
         "Print" = "exec sh -c 'mkdir -p \"$HOME/Pictures/Screenshots\" && ${pkgs.sway-contrib.grimshot}/bin/grimshot savecopy screen \"$HOME/Pictures/Screenshots/$(${pkgs.coreutils}/bin/date +%Y_%m_%d_HMS_%H_%M_%S).jpg\"'";

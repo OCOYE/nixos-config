@@ -63,8 +63,24 @@
   # Services
   nixpkgs.config.allowUnfree = true; # Closed-source packages
 
-  programs.sway.enable = true;
+  programs.sway = {
+    enable = true;
+    wrapperFeatures.gtk = true;
+  };
 
+  xdg.portal = {
+    enable = true;
+    wlr = {
+      enable = true;
+      settings.screencast = {
+        chooser_type = "simple";
+        chooser_cmd = "${pkgs.slurp}/bin/slurp -f 'Monitor: %o' -or";
+      };
+    };
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  };
+
+  
   stylix = {
     enable = true;
     image = ./Wallpapers/spotted-jellyfish-drifting-against-black-water.jpg;
@@ -87,12 +103,9 @@
    environment.systemPackages = with pkgs; [
      # Global Packages
      system-config-printer # For my printer works
-     xdg-desktop-portal-gtk # For screenshare works
-     xdg-desktop-portal-gnome # For "save file location" box
      oo7-portal # For keyring permission acess
      gnome-control-center # For xdg gnome and gtk applications works
      tuigreet # For greetd
-     xwayland # enables xwayland satellite
    ];
 
   system.stateVersion = "26.05";
