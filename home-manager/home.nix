@@ -12,7 +12,8 @@
     ./config-imports-hm/firefox/firefox.nix
     ./config-imports-hm/kitty.nix
     ./config-imports-hm/swaync.nix
-    ./config-imports-hm/sway.nix    
+    ./config-imports-hm/sway.nix
+    ./config-imports-hm/nixvim.nix    
   ];
 
 # ====================
@@ -33,7 +34,6 @@
 
   home.packages = with pkgs; [
     libnotify
-    neovim
     pavucontrol
     wget
     waybar
@@ -44,7 +44,6 @@
     mpc    
     wl-clipboard
     ffmpeg
-    neovim
     grim
     slurp
     sway-contrib.grimshot

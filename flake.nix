@@ -26,6 +26,11 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+ 
+    # Declarate neovim using Nix
+    nixvim = {
+      url = "github:nix-community/nixvim/nixos-26.11";
+    };
   };
 
   # ============================================================================
@@ -39,6 +44,7 @@
     nix-flatpak,
     stylix,
     sops-nix,
+    nixvim,
     ...
   }@inputs:
     let
@@ -82,6 +88,7 @@
                 extraSpecialArgs = { inherit inputs pkgs-unstable; };
                 users.${myuser} = {
                   imports = [
+                    nixvim.homeModules.nixvim
                     ./home-manager/home.nix
                     homeModule
                   ];
