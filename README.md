@@ -61,7 +61,7 @@ Declarative and reproducible setup for my personal workstation, built around a m
 Clone the repository:
 
 ```bash
-git clone [https://github.com/](https://github.com/)OCOYE/nixos-config.git
+git clone https://github.com/OCOYE/nixos-config.git
 cd nixos-config
 ```
 
