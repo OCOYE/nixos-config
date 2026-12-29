@@ -11,6 +11,7 @@
       ./config-imports/virt-manager.nix # virtual machine
       ./config-imports/hardware-graphics.nix # hardware graphics
       ./config-imports/docker.nix # docker
+      ./config-imports/tailscale.nix # tailscale
     ];
 
   # ====================
