@@ -7,7 +7,6 @@
     ./SearchEngines.nix
     ./AIControls.nix
     ./FirefoxHome.nix
-    ./DNSoverHTTPS.nix
   ];
 
   programs.firefox = {
