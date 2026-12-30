@@ -41,12 +41,24 @@
      ];
    };
 
+  environment.shellAliases = {
+    "ssh-homelab" = "ssh -i ~/.ssh/id_homelab homelab@192.168.0.110";
+  };
+
   # Sops + age
   sops.defaultSopsFile = ./secrets/secrets.yaml;
   sops.defaultSopsFormat = "yaml";
   sops.age.keyFile = "/var/lib/sops-nix/keys.txt";
   sops.secrets."users/ocoye_password" = {
     neededForUsers = true;
+  };
+
+  sops.secrets."chave_privada_homelab" = {
+    sopsFile = ./secrets/secrets.yaml; # ajuste o caminho se necessário
+    owner = "${myuser}";
+    group = "users";
+    mode = "0600";
+    path = "/home/${myuser}/.ssh/id_homelab";
   };
 
   # Swap
@@ -56,6 +68,7 @@
   programs.dconf.enable = true;
   systemd.tmpfiles.rules = [
     "d /home/ocoye/.config/dconf 0755 ocoye users -"
+    "f /home/${myuser}/.ssh/id_homelab.pub 0644 ${myuser} users - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICd4AqlrCNhPcRMEjoZh1oOimUkQHMaVTDdK6uP1SjxJ ocoye"
   ];
 
   # ====================
